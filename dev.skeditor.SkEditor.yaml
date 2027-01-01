@@ -38,12 +38,16 @@ modules:
       - dotnet publish SkEditor/SkEditor.csproj -c Release -r $DOTNET_RID -p:PublishAot=true --source ./nuget-sources -o /app/lib/skeditor
       - mkdir -p /app/bin
       - ln -s ../lib/skeditor/SkEditor /app/bin/SkEditor
+      # a mistake on my part that I included these attributes to comply with the guidelines and it made the build fail :P one-time, this will be fixed in the repo in the next build
+      - sed -i 's/ xml:lang="en"//g' Packaging/Linux/${FLATPAK_ID}.metainfo.xml
       - install -Dm644 -t /app/share/applications/ Packaging/Linux/${FLATPAK_ID}.desktop
       - install -Dm644 -t /app/share/metainfo/ Packaging/Linux/${FLATPAK_ID}.metainfo.xml
       - install -Dm644 SkEditor/Assets/SkEditor.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
     sources:
       - type: git
         url: https://github.com/SkEditorTeam/SkEditor.git
-        tag: v3.0.1
-        commit: 76270a16690ea387b0ba27bb0e07c5ef3cea3cc8
+        tag: v3.0.2
+        commit: 9bce1ada3a080aeafd4a9b14c483531bf3cb1023
       - ./nuget-sources.json
+      - type: patch
+        path: metainfo-release.patch

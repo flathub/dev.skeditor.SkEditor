@@ -1,0 +1,15 @@
+--- a/Packaging/Linux/dev.skeditor.SkEditor.metainfo.xml
++++ b/Packaging/Linux/dev.skeditor.SkEditor.metainfo.xml
+@@ -56,6 +56,12 @@
+     </screenshots>
+ 
+     <releases>
++        <release version="3.0.2" date="2027-01-01">
++            <url type="details">https://github.com/SkEditorTeam/SkEditor/releases/tag/v3.0.2</url>
++            <description>
++                <p>Welcome to 2027! I don't have a huge update for you, as I mostly worked on another project in December, so here are some fixes and minor improvements until something bigger lands.</p>
++            </description>
++        </release>
+         <release version="3.0.1" date="2026-11-30">
+             <description>
+                 <p>Added required Flatpak metadata and adjusted some behaviors in the Flatpak version.</p>
