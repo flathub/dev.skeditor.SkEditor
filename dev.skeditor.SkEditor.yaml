@@ -44,6 +44,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/SkEditorTeam/SkEditor.git
-        tag: v3.0.1
-        commit: 76270a16690ea387b0ba27bb0e07c5ef3cea3cc8
+        tag: v3.0.2
+        commit: 9bce1ada3a080aeafd4a9b14c483531bf3cb1023
       - ./nuget-sources.json
+      - type: patch
+        path: metainfo-release.patch
